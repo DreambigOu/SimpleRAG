@@ -4,7 +4,7 @@ query.py — Load index.json, retrieve relevant chunks via TF-IDF
 the Claude CLI (no API key needed).
 
 Usage:
-    python3 query.py "How does the investment allocation priority work?"
+    python3 query.py "How does authentication work?"
     python3 query.py --trace "your question"   # with full debug logging
     python3 query.py                           # interactive mode
 """
@@ -34,7 +34,7 @@ def tokenize(text: str) -> list[str]:
     If they diverge, query tokens won't match index tokens and
     retrieval will silently break.
     """
-    # Split camelCase: hasRaise → has Raise
+    # Split camelCase: validateToken → validate Token
     text = re.sub(r'([a-z])([A-Z])', r'\1 \2', text)
     # Extract words, drop single chars
     tokens = [t for t in re.findall(r'[a-z0-9]+', text.lower()) if len(t) > 1]
@@ -137,8 +137,7 @@ def answer(question: str, context_chunks: list[dict]) -> str:
     """
     # Join chunks with a separator so Claude sees clear boundaries between sources
     context = "\n\n---\n\n".join(c["text"] for c in context_chunks)
-    prompt = f"""You are a helpful assistant for the InvestmentOptimizer codebase \
-(a personal finance calculator suite at runyournumber.com).
+    prompt = f"""You are a helpful assistant for a software codebase.
 Answer the question based ONLY on the code and documentation provided below.
 Be specific — reference function names, file paths, and logic where relevant.
 

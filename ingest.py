@@ -35,9 +35,9 @@ log = logging.getLogger(__name__)
 #   retrieval: when a query comes in, the system finds the most relevant
 #   chunks and sends only those to the LLM.
 #
-#   Example chunk (from calculator.js):
-#     // File: calculators/investment/calculator.js
-#     function calculateAllocations(params) { ... }
+#   Example chunk (from auth.js):
+#     // File: src/auth/auth.js
+#     function validateToken(payload) { ... }
 #
 #   Stored as: {"text": "...", "source": "path/to/file.js", "tfidf": {...}}
 #
@@ -45,11 +45,11 @@ log = logging.getLogger(__name__)
 #   A single normalised word extracted from a chunk or query after
 #   tokenisation and stemming. Terms are the atomic unit of TF-IDF scoring.
 #
-#   Example: the raw text "calculateAllocations" produces two terms:
-#     "calculat" and "alloc" (after camelCase split + suffix stripping)
+#   Example: the raw text "validateToken" produces two terms:
+#     "valid" and "token" (after camelCase split + suffix stripping)
 #
 #   Terms are stored as dictionary keys in each chunk's "tfidf" field:
-#     {"calculat": 0.42, "alloc": 0.38, "param": 0.21, ...}
+#     {"valid": 0.42, "token": 0.38, "payload": 0.21, ...}
 #
 # ─────────────────────────────────────────────────────────────────────
 
@@ -144,7 +144,7 @@ def chunk_js(content: str, filepath: str) -> list[dict]:
     Splits on lines that start a new top-level declaration:
       - `// ──`       section comment headers (e.g. // ── Fetch ───)
       - `function `   named function declarations
-      - `const [A-Z]` uppercase constants (e.g. const LIMITS = ...)
+      - `const [A-Z]` uppercase constants (e.g. const CONFIG = ...)
       - `class `      class declarations
       - `export `     ES module exports
 
@@ -246,8 +246,8 @@ def tokenize(text: str) -> list[str]:
     1. camelCase splitting
        Insert a space before every uppercase letter that follows a lowercase
        letter, so compound identifiers become separate words:
-         "hasRaise"     → "has Raise"
-         "matchPercent" → "match Percent"
+         "validateToken" → "validate Token"
+         "getUserById"   → "get User By Id"
 
     2. Tokenization
        Extract sequences of lowercase letters and digits, minimum length 2.
@@ -264,7 +264,7 @@ def tokenize(text: str) -> list[str]:
     and query.py. If they diverge, query tokens won't match index tokens
     and retrieval will silently break.
     """
-    # Split camelCase: hasRaise → has Raise
+    # Split camelCase: validateToken → validate Token
     text = re.sub(r'([a-z])([A-Z])', r'\1 \2', text)
     # Extract words, drop single chars
     tokens = [t for t in re.findall(r'[a-z0-9]+', text.lower()) if len(t) > 1]

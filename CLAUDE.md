@@ -34,7 +34,7 @@ python3 query.py                          # interactive mode
 - **TF-IDF over neural embeddings** — no OpenAI key required; retrieval is free and local
 - **Claude CLI (`claude -p`)** — uses existing Claude Code subscription, no API key or extra cost
 - **`index.json` as vector store** — simple flat file, human-readable, sufficient for < 10k chunks
-- **camelCase splitting + suffix stemming** — makes `hasRaise` match query word `raises`
+- **camelCase splitting + suffix stemming** — makes `validateToken` match query word `token`
 - **`TOP_K = 4`** — only 4 chunks sent to Claude per query; tunable in `query.py:21`
 - **Auto file discovery** — walks the repo/directory, indexes `.js`, `.ts`, `.py`, `.md` files automatically
 

@@ -128,15 +128,13 @@ With `--trace` you see every step: tokens matched, similarity scores per chunk, 
 
 ## Example Questions
 
-These were tested against the [InvestmentOptimizer](https://github.com/DreambigOu/InvestmentOptimizer) codebase:
-
 ```bash
-python3 query.py "How does the investment allocation priority work?"
-python3 query.py "What happens when the user enables raises?"
-python3 query.py "What are the 2026 contribution limits?"
-python3 query.py "How is compound interest calculated?"
-python3 query.py "Where is user data saved between sessions?"
-python3 query.py "How does calculateYearByYearGrowth differ from calculateAllocations?"
+python3 query.py "How does authentication work?"
+python3 query.py "Where is user data persisted?"
+python3 query.py "What happens when a request fails?"
+python3 query.py "How does the retry logic work?"
+python3 query.py "What are the environment variables?"
+python3 query.py "How does validateToken differ from refreshToken?"
 ```
 
 ---
@@ -156,7 +154,7 @@ Chunks shorter than 50 characters are discarded as noise.
 ### Tokenizer
 
 ```
-"hasRaise"    → ["has", "raise"]      (camelCase split)
+"validateToken" → ["valid", "token"]  (camelCase split)
 "raises"      → ["raise"]             (strip trailing 's')
 "calculating" → ["calculat"]          (strip 'ing')
 "allocated"   → ["allocat"]           (strip 'ed')
